@@ -1,0 +1,61 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Release signing comes from keystore.properties (not committed). Without it, release builds use the debug key.
+def keystoreFile = rootProject.file('keystore.properties')
+def keystore = new Properties()
+if (keystoreFile.exists()) keystoreFile.withInputStream { keystore.load(it) }
+
+android {
+    namespace 'com.manu.tvdisk'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.manu.tvdisk'
+        // Fire OS 6 (Android 7.1) and later; Fire OS 8 is Android 11.
+        minSdk 25
+        // 30 on purpose: newer targets lose legacy /sdcard access (scoped storage).
+        targetSdk 30
+        versionCode 2
+        versionName '0.9.0-beta'
+    }
+
+    signingConfigs {
+        release {
+            if (keystoreFile.exists()) {
+                storeFile rootProject.file(keystore['storeFile'])
+                storePassword keystore['storePassword']
+                keyAlias keystore['keyAlias']
+                keyPassword keystore['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig keystoreFile.exists() ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    lint {
+        checkReleaseBuilds false
+        // Sideloaded, not published on Google Play: API 30 keeps legacy storage access on Fire OS.
+        disable 'ExpiredTargetSdkVersion'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    testOptions {
+        // Android classes are stubs in JVM tests; the file system, server and media code under test is plain Java.
+        unitTests.returnDefaultValues = true
+    }
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+}

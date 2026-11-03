@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">TVDisk</string>
+    <string name="fire_tv" translatable="false">Fire TV</string>
+
+    <!-- Places -->
+    <string name="usb_disk">USB disk (%1$s)</string>
+    <string name="usb_disk_disconnected">USB disk (not connected)</string>
+
+    <!-- Status -->
+    <string name="loading">(loading…)</string>
+    <string name="error">Error: %1$s</string>
+    <string name="starting">One moment, the app is starting…</string>
+    <string name="no_disk">No USB disk detected. With the disk plugged in, unplug the Fire TV from power and plug it back in.</string>
+    <string name="accept_permission">Accept the permission to use the disk…</string>
+    <string name="permission_denied">Permission to use the disk was not granted.</string>
+    <string name="opening_disk">Opening disk…</string>
+    <string name="disk_disconnected">The disk was disconnected.</string>
+    <string name="disk_not_responding">The disk stopped responding.</string>
+    <string name="reconnecting">Reconnecting…</string>
+    <string name="storage_denied">The Fire TV storage cannot be shown without the storage permission.</string>
+
+    <!-- Players -->
+    <string name="choose_player">Which player should open videos?</string>
+    <string name="no_player">No video player is installed.</string>
+    <string name="no_player_install">No video player is installed. Install VLC from the app store.</string>
+    <string name="player_failed">Could not open the player. Pick the video again.</string>
+
+    <!-- File actions -->
+    <string name="copy">Copy</string>
+    <string name="copy_to_fire_tv">Copy to Fire TV</string>
+    <string name="move">Move</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
+    <string name="move_delete_unavailable">Move or delete (not available on %1$s)</string>
+    <string name="read_only_explained">On %1$s disks the app is read-only, so the disk is never put at risk.</string>
+    <string name="delete_title">Delete \"%1$s\"?</string>
+    <string name="delete_warning">This cannot be undone.</string>
+    <string name="delete_folder_warning">The folder and everything in it will be deleted. This cannot be undone.</string>
+    <string name="deleting">Deleting…</string>
+    <string name="moving">Moving…</string>
+    <string name="copying">Copying to Fire TV</string>
+    <string name="copy_progress">%1$d%%   (%2$s of %3$s)</string>
+    <string name="copied">(copied: %1$s)</string>
+    <string name="enter_folder_first">Open a folder first.</string>
+    <string name="move_same_disk">Items can only be moved within the same disk. To send something to the Fire TV, use Copy.</string>
+    <string name="move_into_itself">A folder cannot be moved into itself.</string>
+    <string name="copy_only_to_fire_tv">Items can only be copied to the Fire TV.</string>
+
+    <!-- Menu and hints -->
+    <string name="hint">Hold the center button: copy, move or delete   ·   ☰ button: list or grid, player</string>
+    <string name="hint_copy">Copy \"%1$s\": open a Fire TV folder and press ☰ to paste</string>
+    <string name="hint_move">Move \"%1$s\": open the destination folder and press ☰ to paste</string>
+    <string name="paste_here">Paste here</string>
+    <string name="cancel_copy">Cancel copy</string>
+    <string name="cancel_move">Cancel move</string>
+    <string name="view_as_list">View as list</string>
+    <string name="view_as_grid">View as grid</string>
+    <string name="change_player">Change player</string>
+
+    <!-- Viewer -->
+    <string name="image_unsupported">unsupported format</string>
+    <string name="image_too_large">the image is too large</string>
+
+    <!-- Keep-alive notification -->
+    <string name="channel_name">USB disk</string>
+    <string name="notification_text">Disk open</string>
+    <!-- Continue watching -->
+    <string name="resume_from">Resume from %1$s</string>
+    <string name="start_over">Start over</string>
+    <string name="resuming">The disk is back. Resuming \"%1$s\"…</string>
+    <string name="play_next">Play next?</string>
+    <string name="play">Play</string>
+    <string name="close">Close</string>
+    <string name="mark_watched">Mark as watched</string>
+    <string name="mark_unwatched">Mark as unwatched</string>
+
+    <!-- Network share -->
+    <string name="lan_start">Share the USB disk on the network</string>
+    <string name="lan_stop">Stop sharing on the network</string>
+    <string name="lan_title">Sharing on the network</string>
+    <string name="lan_message">Open this address in a browser on a phone or computer connected to the same network:\n\n%1$s\n\nAnyone with this address can read the USB disk while sharing is on.</string>
+    <string name="lan_no_address">Sharing is on, but the Fire TV has no network address right now.</string>
+    <string name="lan_stopped">Network sharing stopped.</string>
+    <string name="lan_hint">Sharing on the network: %1$s</string>
+</resources>
