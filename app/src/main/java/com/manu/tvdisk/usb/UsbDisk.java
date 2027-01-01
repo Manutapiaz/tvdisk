@@ -6,7 +6,6 @@ import android.hardware.usb.UsbDeviceConnection;
 import android.hardware.usb.UsbEndpoint;
 import android.hardware.usb.UsbInterface;
 import android.hardware.usb.UsbManager;
-import android.os.Build;
 import android.os.SystemClock;
 
 import com.manu.tvdisk.fs.BlockDevice;
@@ -22,8 +21,9 @@ import java.util.Random;
  */
 public final class UsbDisk implements BlockDevice {
     private static final int TIMEOUT = 10000;
-    // Before Android 9, bulkTransfer accepts at most 16 KB per call.
-    private static final int MAX_TRANSFER = Build.VERSION.SDK_INT >= 28 ? 256 * 1024 : 16384;
+    // usbfs needs one contiguous kernel buffer per call, and large ones fail when memory is fragmented, which
+    // leaves the disk stuck mid-transfer. Before Android 9 this is also the most bulkTransfer accepts.
+    private static final int MAX_TRANSFER = 16384;
     private static final int MAX_BLOCKS = 256;
     // Many drives spin down after a few idle minutes and then take seconds to answer, long enough for
     // the player to give up after a pause. While a video is open the disk is touched before that happens.
